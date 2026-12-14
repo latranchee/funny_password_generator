@@ -781,6 +781,12 @@ pub fn get_verb_preposition(verb: &str) -> Option<&'static str> {
         .map(|(_, prep)| *prep)
 }
 
+/// Verb-specific prepositions like "through" in "hibernates through"
+/// aren't necessarily in the pool for random prepositional phrases.
+pub fn is_preposition(word: &str) -> bool {
+    PREPOSITIONS.contains(&word) || INTRANSITIVE_VERB_PREPS.iter().any(|&(_, prep)| prep == word)
+}
+
 // =============================================================================
 // NSFW Word Lists (Cards Against Humanity style)
 // =============================================================================

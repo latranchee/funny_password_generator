@@ -616,7 +616,7 @@ fn test_password_words_are_valid() {
                 || PRESENT_VERBS.contains(&word_str)
                 || OBJECTS.contains(&word_str)
                 || ADVERBS.contains(&word_str)
-                || PREPOSITIONS.contains(&word_str)
+                || is_preposition(word_str)
                 || CONNECTORS.contains(&word_str)
                 // New word lists for multi-template system
                 || NUMBERS.iter().any(|s| s.split_whitespace().any(|w| w == word_str))
@@ -711,7 +711,7 @@ fn test_object_transitions() {
 
 fn is_function_word(word: &str) -> bool {
     ARTICLES.contains(&word)
-        || PREPOSITIONS.contains(&word)
+        || is_preposition(word)
         || CONNECTORS.contains(&word)
         || word == "an" // "an" is also an article (transformed from "a")
 }

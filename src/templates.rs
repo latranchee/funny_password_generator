@@ -235,7 +235,7 @@ fn count_content_words(words: &[&str]) -> usize {
 /// Check if a word is a function word (article, preposition, connector)
 fn is_function_word(word: &str) -> bool {
     ARTICLES.contains(&word)
-        || PREPOSITIONS.contains(&word)
+        || is_preposition(word)
         || CONNECTORS_ACTIVE.contains(&word)
 }
 
@@ -668,6 +668,15 @@ mod tests {
         let mut rng = get_test_rng();
         let template = Template::random(&mut rng);
         assert!(Template::ALL.contains(&template));
+    }
+
+    #[test]
+    fn required_prepositions_do_not_count_towards_minimum() {
+        let words = ["the", "sleepy", "capybara", "hibernates", "through", "winter"];
+        assert_eq!(count_content_words(&words), 4);
+        for &(verb, prep) in INTRANSITIVE_VERB_PREPS {
+            assert!(is_function_word(prep), "{verb} {prep}");
+        }
     }
 
     #[test]
