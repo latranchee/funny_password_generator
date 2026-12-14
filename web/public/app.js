@@ -11,6 +11,36 @@ let mode = "password";
 let raw = "";
 const timers = new WeakMap();
 
+// The generator must still work if a content blocker stops the optional module.
+let track = () => {};
+if (location.origin === "https://latranchee.github.io" &&
+    location.pathname.startsWith("/funny_password_generator/") &&
+    !navigator.globalPrivacyControl && navigator.doNotTrack !== "1") {
+  import("./usage.js").then(module => {
+    track = module.capture;
+    track("$pageview");
+  }).catch(() => {});
+}
+
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const spark = byId("spark")?.content.firstElementChild;
+let angle = 0;
+
+document.addEventListener("click", event => {
+  // Keyboard activations and forwarded label clicks have no pointer position.
+  if (!spark || !event.detail || reduceMotion.matches || event.target.closest("select, option")) return;
+  const burst = spark.cloneNode(true);
+  burst.style.translate = event.clientX + "px " + event.clientY + "px";
+  burst.style.rotate = angle + "deg";
+  angle = (angle + 137) % 360;
+  document.body.append(burst);
+  const cleanup = e => {
+    if (e.target === burst) burst.remove();
+  };
+  burst.addEventListener("animationend", cleanup);
+  burst.addEventListener("animationcancel", cleanup);
+});
+
 function announce(status, message, visible = false) {
   status.classList.toggle("visible", visible);
   status.textContent = message;
@@ -24,9 +54,12 @@ function setCopied(button, copied) {
 async function copyText(button, source, status) {
   const text = source.textContent;
   if (!text) return;
+  const action = button === copyCLI ? "cli_install_copied"
+    : mode === "password" ? "password_copied" : "name_copied";
 
   try {
     await navigator.clipboard.writeText(text);
+    track(action);
     if (text !== source.textContent) return;
     setCopied(button, true);
     announce(status, "Copied to clipboard.");
@@ -97,6 +130,7 @@ function switchMode(tab) {
   }
   byId("panel").setAttribute("aria-labelledby", mode);
   byId("subject").textContent = mode === "name" ? "Funny name" : "Funny password";
+  track(mode === "name" ? "name_selected" : "password_selected");
   roll();
 }
 
@@ -122,7 +156,11 @@ byId("options").addEventListener("change", event => {
   if (["separator", "format"].includes(event.target.id)) showResult();
   else roll();
 });
-generate.addEventListener("click", roll);
+generate.addEventListener("click", () => {
+  roll();
+  if (engine) track(mode === "password" ? "password_generated" : "name_generated");
+});
+document.querySelector(".github").addEventListener("click", () => track("github_clicked"));
 copy.addEventListener("click", () => copyText(copy, result, feedback));
 const copyCLI = byId("copy-cli");
 copyCLI.addEventListener("click", () => copyText(copyCLI, byId("command"), byId("cli-feedback")));
