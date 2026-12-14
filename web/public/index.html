@@ -18,8 +18,8 @@
   <meta property="og:image:alt" content="A capybara in sunglasses typing on an orange laptop">
   <link rel="icon" href="images/key.png">
   <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=2">
-  <script type="module" src="app.js?v=2"></script>
+  <link rel="stylesheet" href="site.css?v=3">
+  <script type="module" src="app.js?v=3"></script>
 </head>
 <body id="top">
   <a class="skip" href="#generator">Skip to generator</a>
@@ -34,8 +34,12 @@
 
   <main>
     <div class="hero">
-      <h1><span id="subject">Funny password</span><br><span class="underlined">generator<svg class="swash" viewBox="0 0 300 40" aria-hidden="true"><path d="M6 23C79 1 219 0 294 14M46 35C104 17 213 15 266 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"/></svg></span></h1>
-      <img class="mascot" src="images/capybara.webp" width="1536" height="1024" fetchpriority="high" alt="">
+      <h1>
+        <span class="headline"><span id="subject">Funny password</span> <br><span class="underlined">generator<svg class="swash" viewBox="0 0 300 40" aria-hidden="true"><path d="M6 23C79 1 219 0 294 14M46 35C104 17 213 15 266 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"/></svg></span></span>
+        <span class="neon night">After Dark<svg viewBox="0 0 420 52" aria-hidden="true"><path d="M9 43Q184 1 380 26Q313 26 225 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg></span>
+      </h1>
+      <img class="mascot day" src="images/capybara.webp" width="1536" height="1024" fetchpriority="high" alt="">
+      <img class="mascot night" src="images/after-dark.webp" width="1536" height="1024" fetchpriority="low" alt="">
     </div>
     <section id="generator" aria-label="Generator" tabindex="-1">
       <div class="tabs" role="tablist" aria-label="Generate a">
@@ -52,6 +56,9 @@
           <button class="raised copy" id="copy" disabled><svg aria-hidden="true"><use href="images/icons.svg#copy"/></svg><svg aria-hidden="true"><use href="images/icons.svg#check"/></svg><span>Copy</span></button>
           <button id="toggle" aria-expanded="false" aria-controls="options">
             <svg aria-hidden="true"><use href="images/icons.svg#sliders-horizontal"/></svg> Options <svg aria-hidden="true"><use href="images/icons.svg#chevron-down"/></svg>
+          </button>
+          <button id="nsfw" role="switch" aria-checked="false" aria-label="NSFW — include adult words (18+)" title="Include adult words (18+)" disabled>
+            NSFW <span class="track" aria-hidden="true"><span></span></span>
           </button>
         </div>
         <p role="status" class="feedback" id="feedback"></p>
@@ -98,13 +105,15 @@
     <details class="privacy">
       <summary><svg aria-hidden="true"><use href="images/icons.svg#lock-keyhole"/></svg> Results stay on your device. <span>Privacy details</span></summary>
       <p>Your browser generates each result locally. The site never sends or saves the text. Copy puts it on your clipboard.</p>
+      <p>The NSFW switch adds adult words to both generators. This setting resets when you leave or reload. We pause analytics while it’s on.</p>
       <p>We use PostHog to count page views, generator use, successful copies and GitHub clicks. A random ID groups these actions until you reload or spend 30 minutes away. We use no analytics cookies or session recordings. We skip analytics when your browser signals Do Not Track or Global Privacy Control.</p>
     </details>
 
     <section class="info" id="how">
       <h2>How it<br> <span class="underlined">works<svg class="swash" viewBox="0 0 300 40" aria-hidden="true"><path d="M6 23C79 1 219 0 294 14M46 35C104 17 213 15 266 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"/></svg></span></h2>
       <div>
-        <p>A capybara, a verb and a pile of pickles. Rust picks words at random and fits them into a sentence you can picture.</p>
+        <p><span class="day">A capybara, a verb and a pile of pickles.</span><span class="night">A capybara, a velvet booth and a very questionable safe word.</span> Rust picks words at random and fits them into a sentence you can picture.</p>
+        <p class="night">After Dark slips an adult word into every result. Switch off NSFW or press <kbd>Esc</kbd> to bring back the daylight.</p>
         <p>Switch to <a href="#generator" id="try-name">Funny name</a> for a username or a character. Try all six styles under Options.</p>
         <a class="text-link" href="https://github.com/latranchee/funny_password_generator/blob/master/src/words.rs">Explore the word lists <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
       </div>
@@ -120,8 +129,8 @@
         </div>
         <p role="status" class="feedback" id="cli-feedback"></p>
         <div class="examples">
-          <code>mkpass --sfw</code>
-          <code>mkname 5 -s bearer --sfw</code>
+          <code>mkpass<span class="day"> --sfw</span></code>
+          <code>mkname 5 -s bearer<span class="day"> --sfw</span></code>
         </div>
         <a class="text-link" href="https://github.com/latranchee/funny_password_generator#getting-started">Read the CLI guide <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
       </div>
@@ -150,10 +159,15 @@
         <path pathLength="1" d="M9 10 Q30 26 54 56"/>
         <path pathLength="1" d="M-5 15 Q-9 50 -23 70"/>
       </g>
-      <g class="twinkles" fill="var(--paper)">
+      <g class="twinkles day" fill="var(--paper)">
         <path class="accent" pathLength="1" d="M41 -80 Q41 -60 58 -57 Q40 -55 38 -36 Q36 -55 21 -58 Q39 -60 41 -80Z"/>
         <path pathLength="1" d="M-62 2 Q-58 16 -47 15 Q-58 18 -57 34 Q-61 21 -73 21 Q-62 17 -62 2Z"/>
         <path class="accent" pathLength="1" d="M6 46 Q7 56 15 58 Q6 59 5 69 Q4 60 -4 58 Q4 56 6 46Z"/>
+      </g>
+      <g class="twinkles night" fill="var(--pink)">
+        <path pathLength="1" d="M38 -43C5 -67 32 -81 40 -65C55 -80 73 -59 38 -43Z"/>
+        <path pathLength="1" d="M-59 30C-80 19 -68 8 -61 15C-55 3 -41 12 -59 30Z"/>
+        <path pathLength="1" d="M9 70C-6 57 5 52 10 59C17 54 24 64 9 70Z"/>
       </g>
     </svg>
   </template>

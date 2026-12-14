@@ -2,7 +2,7 @@
 
 [**Generate a password or funny name in your browser**](https://latranchee.github.io/funny_password_generator/)
 
-This Rust project turns random words into sentences you can picture. Run `mkpass` and `mkname` in the terminal or try both on the website. The [web version](web/) runs locally through WebAssembly and uses the family-friendly lists.
+This Rust project turns random words into sentences you can picture. Run `mkpass` and `mkname` in the terminal or try both on the website. The [web version](web/) runs locally through WebAssembly. It starts with family-friendly words. Switch on **NSFW** beside Options to include adult words in both generators.
 
 ---
 

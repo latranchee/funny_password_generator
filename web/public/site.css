@@ -15,6 +15,11 @@
   font-weight: 700;
   font-display: swap;
 }
+@font-face {
+  font-family: Yellowtail;
+  src: url(fonts/yellowtail.woff2) format("woff2");
+  font-display: swap;
+}
 
 :root {
   --paper: #fff8ec;
@@ -36,6 +41,7 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+:root:not(.after-dark) .night, .after-dark .day { display: none; }
 ::selection { background: #ffca96; color: var(--ink); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 body {
@@ -193,6 +199,30 @@ h1 { padding-bottom: 2.25cqw; position: relative; z-index: 1; }
   transition: rotate .24s ease-out;
 }
 #toggle[aria-expanded="true"] svg:last-child { rotate: 180deg; }
+#nsfw {
+  gap: .55em;
+  margin-left: 1cqw;
+  font-size: clamp(.9rem, 1.75cqw, 1.1rem);
+  letter-spacing: .03em;
+}
+.track {
+  display: flex;
+  align-items: center;
+  width: 2.75em;
+  height: 1.6em;
+  padding: .14em;
+  border-radius: 2em;
+  border: 2px solid currentColor;
+}
+.track span {
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  border-radius: 50%;
+  transition: translate .22s cubic-bezier(.2,.8,.3,1);
+}
+[aria-checked="true"] .track { background: var(--pink); color: var(--paper); border-color: var(--pink); }
+[aria-checked="true"] .track span { translate: calc(1.47em - 4px) 0; }
 .feedback:not(.visible) {
   position: absolute;
   width: 1px;
@@ -307,7 +337,8 @@ a:active, button:enabled:active, select:active, input:active, .privacy summary:a
   .actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.1rem .85rem; }
   .raised { padding: .75em .6em; gap: .4em; }
   #copy { min-width: 0; }
-  #toggle { grid-column: 1 / -1; margin: 0 auto -.45rem; font-size: 1rem; }
+  #toggle, #nsfw { margin: 0 auto -.45rem; }
+  #toggle { font-size: 1rem; }
   .display { padding: 1.5rem .15rem; min-height: 8.5rem; }
   #result { font-size: clamp(1.32rem, 6.25cqw, 1.75rem); text-wrap: wrap; }
   #result.long { font-size: clamp(1.2rem, 5.5cqw, 1.5rem); }
@@ -331,6 +362,143 @@ a:active, button:enabled:active, select:active, input:active, .privacy summary:a
   footer { font-size: .8rem; }
   footer .brand { font-size: 1.1rem; }
 }
+/* After Dark — the same generator under the lights of a neon sign. */
+:root.after-dark {
+  color-scheme: dark;
+  --paper: #200e1d;
+  --ink: #fff1e7;
+  --pink: #ff69ab;
+  --rule: #844260;
+  --focus: #ffacd6;
+  --line: 2px solid var(--pink);
+  --tube: 0 0 4px #ff3c9c, 0 0 16px #ff217e70;
+  background-image: radial-gradient(ellipse 50rem 28rem at 50% 19rem, #640e40 0%, transparent 100%);
+  background-repeat: no-repeat;
+}
+.after-dark ::selection { color: var(--paper); background: var(--pink); }
+.after-dark .brand { color: var(--focus); }
+.after-dark .brand img { filter: hue-rotate(-51deg) brightness(1.3); }
+.after-dark .github { border-radius: 2rem; }
+.after-dark h1 {
+  width: 53%;
+  padding: 0;
+  text-align: center;
+  line-height: 1;
+}
+.after-dark h1 br, .after-dark .swash, .after-dark .tabs button::after { display: none; }
+.after-dark .headline {
+  display: block;
+  text-transform: uppercase;
+  font: 800 2cqw/1.4 "DM Sans", sans-serif;
+  letter-spacing: .2em;
+}
+.neon {
+  position: relative;
+  display: inline-block;
+  font: 400 12.3cqw/1.15 Yellowtail, cursive;
+  letter-spacing: -.035em;
+  color: #fff1f7;
+  text-shadow: 0 0 .03em #fff, 0 0 .07em #ff6ea8, 0 0 .2em #ff2582, 0 0 .5em #ff0077;
+  white-space: nowrap;
+  rotate: -5deg;
+  margin: .06em 0 .16em -.08em;
+  animation: switch-on .45s ease-out;
+}
+.neon svg {
+  width: 95%;
+  height: auto;
+  position: absolute;
+  left: 6%;
+  bottom: -.3em;
+  color: var(--pink);
+  filter: drop-shadow(0 0 4px #ff2487);
+}
+@keyframes switch-on {
+  from { opacity: .38; }
+  35% { opacity: 1; }
+  52% { opacity: .78; }
+  to { opacity: 1; }
+}
+.after-dark .mascot {
+  width: 46%;
+  bottom: -.55cqw;
+  right: 2%;
+  transform-origin: 50% 100%;
+  animation: date-night .34s cubic-bezier(.2,.8,.32,1.18);
+}
+@keyframes date-night {
+  from { transform: translateY(14px) scale(.92) rotate(3deg); }
+  to { transform: none; }
+}
+.after-dark #generator {
+  background: #2c1126;
+  border: 2px solid #ffafce;
+  border-radius: clamp(24px, 4cqw, 40px);
+  box-shadow: var(--tube), inset 0 0 16px #ff248744;
+}
+.after-dark .tabs {
+  justify-content: center;
+  gap: .5rem;
+  border: 0;
+  padding-top: clamp(1rem, 2.4cqw, 1.6rem);
+}
+.after-dark .tabs button {
+  padding: .5em 1.1em;
+  border-radius: 3em;
+  color: #f9b8db;
+}
+.after-dark .tabs [aria-selected="true"] {
+  background: #6c1c44;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--pink);
+}
+.after-dark .display { text-align: center; }
+.after-dark .raised {
+  border: var(--line);
+  border-radius: 2em;
+  color: var(--focus);
+  box-shadow: none;
+}
+.after-dark .primary {
+  background: var(--pink);
+  color: var(--paper);
+  box-shadow: 0 0 18px #ff207847;
+}
+.after-dark #nsfw { color: var(--focus); }
+.after-dark select { border-color: #c56d98; }
+.after-dark .info h2 {
+  color: var(--focus);
+  font: 400 7.25cqw/.97 Yellowtail, cursive;
+  letter-spacing: 0;
+  text-shadow: 0 0 10px #ff258298;
+}
+.after-dark .info a, .after-dark .privacy summary span { color: var(--focus); }
+.after-dark .install { background: #3c172f; color: var(--ink); }
+.after-dark .install button:focus-visible { outline-color: var(--focus); }
+.after-dark .spark .accent { color: var(--pink); }
+@media (hover: hover) {
+  .after-dark .raised:enabled:hover { color: var(--paper); background: var(--focus); box-shadow: var(--tube); }
+  .after-dark .tabs button:hover { color: var(--ink); background: #591634; }
+  .after-dark .install button:hover { color: var(--ink); background: var(--rule); }
+  .after-dark #nsfw:hover .track { box-shadow: var(--tube); }
+  .after-dark .info a:hover { color: var(--ink); }
+}
+.after-dark .raised:enabled:active { translate: 0 1px; box-shadow: none; }
+@media (max-width: 620px) {
+  .after-dark .hero { height: 58cqw; margin-top: 1.9rem; }
+  .after-dark h1 { width: 100%; text-align: left; }
+  .after-dark .headline { font-size: 3.65cqw; letter-spacing: .17em; text-align: center; }
+  .after-dark .neon { font-size: 18cqw; margin: 0 0 0 1cqw; }
+  .after-dark .neon svg { width: 78%; }
+  .after-dark .mascot { width: 56%; right: 3%; bottom: -.7cqw; }
+  .after-dark .tabs { gap: .25rem; justify-content: space-evenly; }
+  .after-dark .tabs button { padding: .45em .7em; }
+  .after-dark .info h2 { font-size: 12cqw; margin-bottom: 1.5rem; }
+}
+@media (max-width: 365px) {
+  .after-dark .tabs button { padding-inline: .46em; }
+}
+
 /* Each path is one pen stroke. Draw outwards, lifting the tail as it travels. */
 .spark {
   position: fixed;
