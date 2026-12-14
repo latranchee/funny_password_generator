@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fff8ec">
+  <meta name="deploy-commit" content="dev">
+  <title>Funny Password &amp; Name Generator · mkpass</title>
+  <meta name="description" content="Generate a password you can picture or a funny name for your next character. Both Rust generators run locally in your browser.">
+  <link rel="canonical" href="https://latranchee.github.io/funny_password_generator/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="mkpass · Funny Password &amp; Name Generator">
+  <meta property="og:description" content="Turn random words into tiny stories or ridiculous character names, right in your browser.">
+  <meta property="og:url" content="https://latranchee.github.io/funny_password_generator/">
+  <meta property="og:image" content="https://latranchee.github.io/funny_password_generator/images/capybara.webp">
+  <meta property="og:image:alt" content="A capybara in sunglasses typing on an orange laptop">
+  <link rel="icon" href="images/key.png">
+  <link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#generator">Skip to generator</a>
+  <header>
+    <a class="brand" href="#top" aria-label="mkpass home"><img src="images/key.png" width="180" height="180" alt="">mkpass</a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#cli">CLI</a>
+      <a class="github" href="https://github.com/latranchee/funny_password_generator" aria-label="GitHub repository"><svg aria-hidden="true"><use href="images/icons.svg#github"/></svg> GitHub <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1><span id="subject">Funny password</span><br><span class="underlined">generator<svg class="swash" viewBox="0 0 300 40" aria-hidden="true"><path d="M6 23C79 1 219 0 294 14M46 35C104 17 213 15 266 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"/></svg></span></h1>
+      <img class="mascot" src="images/capybara.webp" width="1536" height="1024" fetchpriority="high" alt="">
+    </div>
+    <section id="generator" aria-label="Generator" tabindex="-1">
+      <div class="tabs" role="tablist" aria-label="Generate a">
+        <button role="tab" id="password" aria-selected="true" aria-controls="panel"><svg aria-hidden="true"><use href="images/icons.svg#lock"/></svg> Password</button>
+        <button role="tab" id="name" aria-selected="false" aria-controls="panel" tabindex="-1"><svg aria-hidden="true"><use href="images/icons.svg#smile"/></svg> Funny name</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="password">
+        <div class="display">
+          <output id="result" aria-live="off" translate="no" spellcheck="false" tabindex="0"></output>
+          <noscript>Enable JavaScript to run the generator, or use the CLI below.</noscript>
+        </div>
+        <div class="actions">
+          <button class="raised primary" id="generate" disabled><svg aria-hidden="true"><use href="images/icons.svg#shuffle"/></svg> Generate</button>
+          <button class="raised copy" id="copy" disabled><svg aria-hidden="true"><use href="images/icons.svg#copy"/></svg><svg aria-hidden="true"><use href="images/icons.svg#check"/></svg><span>Copy</span></button>
+          <button id="toggle" aria-expanded="false" aria-controls="options">
+            <svg aria-hidden="true"><use href="images/icons.svg#sliders-horizontal"/></svg> Options <svg aria-hidden="true"><use href="images/icons.svg#chevron-down"/></svg>
+          </button>
+        </div>
+        <p role="status" class="feedback" id="feedback"></p>
+        <div id="options" hidden>
+          <div id="password-options" class="settings">
+            <label>Minimum content words
+              <select id="minimum">
+                <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+              </select>
+            </label>
+            <label>Word separator
+              <select id="separator">
+                <option value=" ">Spaces</option>
+                <option value="-">Hyphens</option>
+                <option value="_">Underscores</option>
+                <option value="">None</option>
+              </select>
+            </label>
+            <label class="inline"><input id="digits" type="checkbox"> Add four digits</label>
+          </div>
+          <div id="name-options" class="settings" hidden>
+            <label>Name style
+              <select id="style">
+                <option value="random">Random</option>
+                <option value="classic">Classic</option>
+                <option value="title">Title</option>
+                <option value="epithet">Epithet</option>
+                <option value="action">Action</option>
+                <option value="versus">Versus</option>
+                <option value="bearer">Bearer</option>
+              </select>
+            </label>
+            <label>Format
+              <select id="format">
+                <option value="title">Title Case</option>
+                <option value="snake">snake_case</option>
+                <option value="kebab">kebab-case</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <p class="privacy"><svg aria-hidden="true"><use href="images/icons.svg#lock-keyhole"/></svg><span>Generated in your browser. Nothing is sent or saved.</span></p>
+
+    <section class="info" id="how">
+      <h2>How it<br> <span class="underlined">works<svg class="swash" viewBox="0 0 300 40" aria-hidden="true"><path d="M6 23C79 1 219 0 294 14M46 35C104 17 213 15 266 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"/></svg></span></h2>
+      <div>
+        <p>A capybara, a verb and a pile of pickles. Rust picks words at random and fits them into a sentence you can picture.</p>
+        <p>Switch to <a href="#generator" id="try-name">Funny name</a> for a username or a character. Try all six styles under Options.</p>
+        <a class="text-link" href="https://github.com/latranchee/funny_password_generator/blob/master/src/words.rs">Explore the word lists <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
+      </div>
+    </section>
+
+    <section class="info" id="cli">
+      <h2>Use the<br> <span class="underlined">CLI<svg class="swash" viewBox="0 0 300 40" aria-hidden="true"><path d="M6 23C79 1 219 0 294 14M46 35C104 17 213 15 266 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="10"/></svg></span></h2>
+      <div>
+        <p>With <a href="https://rustup.rs/">Rust</a> installed, you can get both commands in one go.</p>
+        <div class="install">
+          <code id="command">cargo install --git https://github.com/<wbr>latranchee/<wbr>funny_password_generator</code>
+          <button class="copy" id="copy-cli" aria-label="Copy install command"><svg aria-hidden="true"><use href="images/icons.svg#copy"/></svg><svg aria-hidden="true"><use href="images/icons.svg#check"/></svg></button>
+        </div>
+        <p role="status" class="feedback" id="cli-feedback"></p>
+        <div class="examples">
+          <code>mkpass --sfw</code>
+          <code>mkname 5 -s bearer --sfw</code>
+        </div>
+        <a class="text-link" href="https://github.com/latranchee/funny_password_generator#getting-started">Read the CLI guide <svg aria-hidden="true"><use href="images/icons.svg#arrow-up-right"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="#top" aria-label="mkpass home"><img src="images/key.png" width="180" height="180" alt="">mkpass</a>
+    <a class="text-link" href="#top">Back to generator <svg aria-hidden="true"><use href="images/icons.svg#arrow-up"/></svg></a>
+  </footer>
+</body>
+</html>

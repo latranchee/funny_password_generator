@@ -16,6 +16,8 @@ name = "mkname"
 path = "src/bin/mkname.rs"
 
 [dependencies]
-clap = { version = "4", features = ["derive"] }
 rand = "0.8"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+clap = { version = "4", features = ["derive"] }
 colored = "2"

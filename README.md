@@ -1,8 +1,8 @@
 # Funny Password Generator
 
-**Strong passwords you'll actually remember.** Instead of `x7$kQ!9m`, get `The paranoid walrus juggles rubber ducks`.
+[**Generate a password or funny name in your browser**](https://latranchee.github.io/funny_password_generator/)
 
-This is a command-line tool that generates passwords as funny, grammatically correct sentences. It also generates ridiculous character names. Built in Rust, it's fast, secure, and endlessly entertaining.
+This Rust project turns random words into sentences you can picture. Run `mkpass` and `mkname` in the terminal or try both on the website. The [web version](web/) runs locally through WebAssembly and uses the family-friendly lists.
 
 ---
 
@@ -12,7 +12,7 @@ Traditional password generators create strings like `aG#8xLp!2q` -- secure, sure
 
 This generator takes a different approach: **it builds tiny stories.** Each password is a grammatically correct sentence made of random words picked from huge curated lists. The result is a password that:
 
-- Is genuinely strong (the tool calculates actual entropy to prove it)
+- Comes with a rough entropy estimate in the CLI
 - Sticks in your head because it paints a vivid, absurd picture
 - Is fun to type instead of being a chore
 
@@ -73,18 +73,18 @@ Think of it like magnetic poetry on a fridge. The tool has buckets of words:
 
 It picks words randomly from these buckets, but follows **grammar rules** so the result always reads like a real (if absurd) sentence. It knows that "the" comes before an adjective, that a verb needs a subject, and that "a" becomes "an" before a vowel.
 
-It even generates 10x more candidates than you asked for and picks the ones with the **highest randomness** (entropy), so you always get the strongest options.
+It even generates 10x more candidates than you asked for and randomly selects from the top 30% by estimated entropy.
 
 ---
 
 ## Getting Started
 
-### Build it
+### Install both commands
 
 You need [Rust](https://rustup.rs/) installed, then:
 
 ```bash
-cargo build --release
+cargo install --git https://github.com/latranchee/funny_password_generator
 ```
 
 ### Generate passwords
@@ -93,7 +93,7 @@ cargo build --release
 # 3 passwords (default)
 mkpass
 
-# 5 passwords with 7+ words each
+# 5 passwords targeting 7 words each
 mkpass 7 -n 5
 
 # Show entropy (strength) information
@@ -103,7 +103,7 @@ mkpass -e
 mkpass --sfw
 
 # CamelCase format
-mkpass --camel
+mkpass --capitalize --no-spaces
 
 # Use a custom separator
 mkpass -s "_"
@@ -118,27 +118,20 @@ mkname
 # 5 names in "bearer" style
 mkname 5 -s bearer
 
-# Snake_case output for usernames
-mkname --snake
+# Family-friendly names (output is always snake_case)
+mkname --sfw
 
 # See all available styles
-mkname --styles
+mkname --list-styles
 ```
 
 ---
 
-## Is It Actually Secure?
+## Understanding the estimates
 
-Yes. Use the `-e` flag and the tool will show you the math:
+The CLI prints entropy and estimated guessing times. These depend on assumptions about the word lists, grammar and guessing strategy. Treat the numbers as estimates. The words in a sentence are constrained by its template, and short templates may yield fewer words than requested.
 
-```
-Entropy (pattern attack): 52.4 bits
-Entropy (brute force):    78.1 bits
-```
-
-A 5-word funny password has comparable entropy to a random 10-character alphanumeric password, but you can actually remember it. Bump it to 7+ words and you're in very strong territory.
-
-The tool assumes the attacker **knows your word lists** and still calculates security based on that worst case. In practice, an attacker who doesn't know you're using this tool faces even more combinations.
+Generate a fresh password for each account. The examples here are public. Use `mkname` for public names only.
 
 ---
 
@@ -146,13 +139,14 @@ The tool assumes the attacker **knows your word lists** and still calculates sec
 
 | Flag | What it does |
 |------|-------------|
-| `[number]` | Minimum words per password (default: 5) |
+| `[number]` | Target word count (default: 5) |
 | `-n [count]` | How many passwords to generate (default: 3) |
 | `-s [char]` | Word separator (default: space) |
 | `-t [name]` | Force a specific template style |
 | `-e` | Show entropy / strength details |
 | `--sfw` | Keep it family-friendly |
-| `--camel` | CamelCase output |
+| `--capitalize` | Capitalize each word |
+| `--no-spaces` | Join words without a separator |
 
 ---
 

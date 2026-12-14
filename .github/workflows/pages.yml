@@ -1,0 +1,51 @@
+name: Website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the CLI and web library
+        run: |
+          cargo test --locked
+          cargo test --locked --manifest-path web/Cargo.toml
+      - name: Build WebAssembly
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --locked --release --target wasm32-unknown-unknown --manifest-path web/Cargo.toml
+          archive=wasm-bindgen-0.2.130-x86_64-unknown-linux-musl
+          curl --fail --location --retry 3 -o bindgen.tar.gz "https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.130/$archive.tar.gz"
+          echo "9687f3bb551b9f66f37ed32a40d7913a00f7962db653054e56857bc306c3227f  bindgen.tar.gz" | sha256sum --check -
+          tar xzf bindgen.tar.gz "$archive/wasm-bindgen"
+          "$archive/wasm-bindgen" --target web --no-typescript --out-dir web/public/pkg web/target/wasm32-unknown-unknown/release/mkpass_web.wasm
+          sed -i "s/name=\"deploy-commit\" content=\"dev\"/name=\"deploy-commit\" content=\"$GITHUB_SHA\"/" web/public/index.html
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: web/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
